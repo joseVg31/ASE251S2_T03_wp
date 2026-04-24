@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADCAL - Productos</title>
+
+    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <div class="menu-sidebar" id="menuSidebar">
+        <div style="padding: 24px;">
+            <button style="background:none;border:none;color:white;font-size:1.5rem;cursor:pointer;margin-bottom:2rem;" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav style="display:flex;flex-direction:column;gap:16px;">
+                <a href="{{ url_for('inicio') }}" style="display:flex;align-items:center;color:white;padding:8px 16px;border-radius:4px;text-decoration:none;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='transparent'"><i class="fas fa-home" style="margin-right:8px;"></i> INICIO</a>
+                <a href="{{ url_for('nosotros') }}" style="display:flex;align-items:center;color:white;padding:8px 16px;border-radius:4px;text-decoration:none;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='transparent'"><i class="fas fa-users" style="margin-right:8px;"></i> NOSOTROS</a>
+                <a href="{{ url_for('productos') }}" style="display:flex;align-items:center;color:white;padding:8px 16px;border-radius:4px;text-decoration:none;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='transparent'"><i class="fas fa-box" style="margin-right:8px;"></i> PRODUCTOS</a>
+                <a href="{{ url_for('trabaja') }}" style="display:flex;align-items:center;color:white;padding:8px 16px;border-radius:4px;text-decoration:none;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='transparent'"><i class="fas fa-briefcase" style="margin-right:8px;"></i> TRABAJA CON NOSOTROS</a>
+            </nav>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-inner">
+            <button class="menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars" style="font-size:1.25rem;"></i>
+                <span>Menú</span>
+            </button>
+            <div class="logo-box"><span>LOGOTIPO</span></div>
+            <div class="lang-btn">
+                <i class="fas fa-globe"></i>
+                <span>Idiomas</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="welcome-box">
+            <span class="badge">Nuestros productos</span>
+            <h1>CATÁLOGO ADCAL</h1>
+            <p>Descubre la variedad de productos lácteos y agrícolas que ADCAL ofrece, resultado del trabajo y dedicación de nuestros productores locales.</p>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
+            <p>Deslizar</p>
+        </div>
+    </section>
+
+    <section class="productos-section">
+        <div class="productos-inner">
+            <div class="tabs-bar">
+                <button class="tab-btn active" onclick="switchTab('lacteos')">Productos Lácteos</button>
+                <button class="tab-btn" onclick="switchTab('agricolas')">Productos Agrícolas</button>
+            </div>
+
+            <div class="tab-content active" id="tab-lacteos">
+                <div class="prod-carousel-wrap">
+                    <button class="prod-nav-btn prev" onclick="moveCarousel('lacteos', -1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="prod-track-container" id="track-lacteos">
+                        <div class="prod-card pos-far-left"></div>
+                        <div class="prod-card pos-left"></div>
+                        <div class="prod-card pos-center"></div>
+                        <div class="prod-card pos-right"></div>
+                        <div class="prod-card pos-far-right"></div>
+                    </div>
+                    <button class="prod-nav-btn next" onclick="moveCarousel('lacteos', 1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="prod-info">
+                    <div class="prod-name" id="name-lacteos">Cargando...</div>
+                    <br>
+                    <a href="#" class="ver-categoria">Ver Categoría &nbsp;→</a>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-agricolas">
+                <div class="prod-carousel-wrap">
+                    <button class="prod-nav-btn prev" onclick="moveCarousel('agricolas', -1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="prod-track-container" id="track-agricolas">
+                        <div class="prod-card pos-far-left"></div>
+                        <div class="prod-card pos-left"></div>
+                        <div class="prod-card pos-center"></div>
+                        <div class="prod-card pos-right"></div>
+                        <div class="prod-card pos-far-right"></div>
+                    </div>
+                    <button class="prod-nav-btn next" onclick="moveCarousel('agricolas', 1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="prod-info">
+                    <div class="prod-name" id="name-agricolas">Cargando...</div>
+                    <br>
+                    <a href="#" class="ver-categoria">Ver Categoría &nbsp;→</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collage-section">
+        <div class="collage-inner">
+            <div style="text-align:center; margin-bottom: 40px;">
+                <span class="collage-title">Galería de Producción</span>
+            </div>
+            <div class="collage-grid">
+                <div class="collage-cell cell-a"></div>
+                <div class="collage-cell cell-b"></div>
+                <div class="collage-cell cell-c"></div>
+                <div class="collage-cell cell-d"></div>
+                <div class="cell-e-wrap">
+                    <div class="cell-small"></div>
+                    <div class="cell-small"></div>
+                    <div class="cell-small"></div>
+                    <div class="cell-small"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <p>ADCAL</p>
+                <p>Asociación para el<br>Desarrollo del Campo y<br>la Agricultura Local</p>
+            </div>
+            <div class="footer-nav">
+                <p>Navegación</p>
+                <ul>
+                    <li><a href="{{ url_for('productos') }}">Productos Lácteos</a></li>
+                    <li><a href="{{ url_for('productos') }}">Productos Agrícolas</a></li>
+                    <li><a href="#">Ver Collage</a></li>
+                </ul>
+            </div>
+            <div class="footer-cta-box">
+                <p>¿Quieres formar parte de la<br>Asociación de Campesinas<br>Agropecuarias Lunahuana?</p>
+                <a href="{{ url_for('trabaja') }}" class="footer-cta">Contáctanos</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ADCAL · Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/productos.js') }}"></script>
+</body>
+</html>

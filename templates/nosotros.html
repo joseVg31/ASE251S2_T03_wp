@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADCAL - Nosotros</title>
+
+    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <div class="menu-sidebar" id="menuSidebar">
+        <div style="padding: 24px;">
+            <button style="background:none;border:none;color:white;font-size:1.5rem;cursor:pointer;margin-bottom:2rem;" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav style="display:flex;flex-direction:column;gap:16px;">
+                <a href="{{ url_for('inicio') }}"    style="display:flex;align-items:center;color:white;padding:8px 16px;border-radius:4px;text-decoration:none;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='transparent'"><i class="fas fa-home" style="margin-right:8px;"></i> INICIO</a>
+                <a href="{{ url_for('nosotros') }}"  style="display:flex;align-items:center;color:white;padding:8px 16px;border-radius:4px;text-decoration:none;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='transparent'"><i class="fas fa-users" style="margin-right:8px;"></i> NOSOTROS</a>
+                <a href="{{ url_for('productos') }}" style="display:flex;align-items:center;color:white;padding:8px 16px;border-radius:4px;text-decoration:none;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='transparent'"><i class="fas fa-box" style="margin-right:8px;"></i> PRODUCTOS</a>
+                <a href="{{ url_for('trabaja') }}"   style="display:flex;align-items:center;color:white;padding:8px 16px;border-radius:4px;text-decoration:none;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='transparent'"><i class="fas fa-briefcase" style="margin-right:8px;"></i> TRABAJA CON NOSOTROS</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ══ HEADER ══ -->
+    <header>
+        <div class="header-inner">
+            <button class="menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars" style="font-size:1.25rem;"></i>
+                <span>Menú</span>
+            </button>
+            <div class="logo-box">
+                <span>LOGOTIPO</span>
+            </div>
+            <div class="lang-btn">
+                <i class="fas fa-globe"></i>
+                <span>Idiomas</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══ HERO — pantalla completa ══ -->
+    <section class="hero-section">
+        <div class="welcome-box">
+            <span class="badge">Conócenos</span>
+            <h1>TITULO</h1>
+            <p>TEXTO DE BIENVENIDA A NOSOTROS — Somos una asociación comprometida con el desarrollo del campo y la agricultura local, trabajando juntos por un futuro más próspero.</p>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
+            <p>Deslizar</p>
+        </div>
+    </section>
+
+    <!-- ══ QUÉ ES ADCAL — texto izq, imagen der ══ -->
+    <section class="content-section">
+        <div class="section-inner">
+            <div class="two-col">
+                <div>
+                    <span class="section-tag">¿Qué es ADCAL?</span>
+                    <h2 class="section-title">Asociación para el Desarrollo del Campo y la Agricultura Local</h2>
+                    <div class="section-text">
+                        <p>ADCAL es una organización dedicada a fortalecer el sector agrícola y ganadero en la región de Cañete, Lima. Nuestro trabajo conecta a productores, acopiadores y proveedores en un ecosistema colaborativo.</p>
+                        <p>Desde nuestra fundación, hemos impulsado el crecimiento sostenible del campo, promoviendo buenas prácticas agropecuarias y generando oportunidades para los agricultores locales.</p>
+                        <p>Contamos con más de 15 años de experiencia y una red activa de más de 500 socios y colaboradores en toda la zona.</p>
+                        <p>Trabajamos por un campo más productivo, más justo y más conectado con el mercado nacional.</p>
+                    </div>
+                </div>
+                <div class="img-placeholder"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ QUÉ OFRECE — imagen izq, texto der ══ -->
+    <section class="content-section alt">
+        <div class="section-inner">
+            <div class="two-col reverse">
+                <div class="img-placeholder"></div>
+                <div>
+                    <span class="section-tag">¿Qué ofrece?</span>
+                    <h2 class="section-title">Servicios y beneficios para nuestros asociados</h2>
+                    <div class="section-text">
+                        <p>Ofrecemos acceso a capacitaciones técnicas, asesoría agrícola especializada y conexión directa con mercados locales e institucionales.</p>
+                        <p>Brindamos apoyo en la comercialización de productos, facilitando el acceso a compradores formales y generando mejores condiciones de precio.</p>
+                        <p>Nuestros socios también acceden a talleres de buenas prácticas ganaderas, manejo de cultivos y gestión empresarial del agro.</p>
+                        <p>Fomentamos la asociatividad como herramienta clave para el desarrollo sostenible del campo peruano.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ A QUIÉN VA DIRIGIDO — texto izq, imagen der ══ -->
+    <section class="content-section">
+        <div class="section-inner">
+            <div class="two-col">
+                <div>
+                    <span class="section-tag">A quién va dirigido</span>
+                    <h2 class="section-title">Para productores, acopiadores y proveedores del agro</h2>
+                    <div class="section-text">
+                        <p>Nuestra asociación está orientada a pequeños y medianos agricultores que buscan crecer con respaldo y acceso a mejores oportunidades de mercado.</p>
+                        <p>También trabajamos con acopiadores y proveedores de insumos que quieran fortalecer sus vínculos comerciales con productores locales.</p>
+                        <p>Empresas del sector agroindustrial que deseen establecer alianzas estratégicas con nuestra red también son bienvenidas.</p>
+                        <p>Si tienes vocación por el campo y quieres desarrollarte con una comunidad sólida, ADCAL es tu lugar.</p>
+                    </div>
+                </div>
+                <div class="img-placeholder"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ MISIÓN Y VISIÓN ══ -->
+    <section class="content-section alt">
+        <div class="mv-grid">
+            <div class="mv-card">
+                <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>Misión</h3>
+                <p>Promover el desarrollo integral del sector agropecuario en la región, fortaleciendo las capacidades de nuestros asociados mediante la formación, la asociatividad y el acceso a mercados justos y sostenibles.</p>
+                <p style="margin-top:10px;">Trabajamos para que cada productor cuente con las herramientas necesarias para mejorar su calidad de vida y la de su familia.</p>
+                <p style="margin-top:10px;">Nuestra misión es construir un campo más próspero, inclusivo y conectado con el desarrollo del país.</p>
+            </div>
+            <div class="mv-card">
+                <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                <h3>Visión</h3>
+                <p>Ser la asociación agropecuaria de referencia en la región Lima, reconocida por su impacto positivo en el desarrollo rural, la innovación agrícola y la generación de oportunidades económicas para sus asociados.</p>
+                <p style="margin-top:10px;">Aspiramos a un futuro donde el campo sea sinónimo de prosperidad, tecnología y bienestar para las comunidades rurales.</p>
+                <p style="margin-top:10px;">Visualizamos una red sólida de productores conectados, competitivos y orgullosos de su trabajo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ NUESTROS SOCIOS — carrusel ══ -->
+    <section class="socios-section">
+        <p class="socios-title">Nuestros Socios</p>
+        <p class="socios-subtitle">Conoce a las personas que hacen posible nuestra misión</p>
+
+        <div class="socios-carousel-wrap">
+            <button class="carousel-nav-btn prev" onclick="moveSocio(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="socios-carousel">
+                <div class="socios-track" id="socioTrack">
+                    <div class="socio-slide">
+                        <div class="socio-img"></div>
+                        <div class="socio-desc">Descripción del socio 1 — Productor agrícola de la zona de Cañete</div>
+                    </div>
+                    <div class="socio-slide">
+                        <div class="socio-img"></div>
+                        <div class="socio-desc">Descripción del socio 2 — Acopiador con más de 10 años en el sector</div>
+                    </div>
+                    <div class="socio-slide">
+                        <div class="socio-img"></div>
+                        <div class="socio-desc">Descripción del socio 3 — Proveedor de insumos agrícolas certificados</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-nav-btn next" onclick="moveSocio(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Indicadores -->
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:24px;" id="socioIndicators">
+            <button onclick="goToSocio(0)" class="socio-dot active" style="width:10px;height:10px;border-radius:50%;border:none;background:#374151;cursor:pointer;transition:background .3s;"></button>
+            <button onclick="goToSocio(1)" class="socio-dot" style="width:10px;height:10px;border-radius:50%;border:none;background:#c9cdd4;cursor:pointer;transition:background .3s;"></button>
+            <button onclick="goToSocio(2)" class="socio-dot" style="width:10px;height:10px;border-radius:50%;border:none;background:#c9cdd4;cursor:pointer;transition:background .3s;"></button>
+        </div>
+    </section>
+
+    <!-- ══ ALIANZAS ESTRATÉGICAS ══ -->
+    <section class="alianzas-section">
+        <div>
+            <span class="alianzas-title">Alianzas Estratégicas</span>
+        </div>
+        <div class="alianzas-grid">
+            <div class="alianza-card"></div>
+            <div class="alianza-card"></div>
+            <div class="alianza-card"></div>
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <p>ADCAL</p>
+                <p>Asociación para el<br>Desarrollo del Campo y<br>la Agricultura Local</p>
+            </div>
+            <div class="footer-nav">
+                <p>Navegación</p>
+                <ul>
+                    <li><a href="{{ url_for('inicio') }}">¿Qué es ADCAL?</a></li>
+                    <li><a href="{{ url_for('nosotros') }}">¿Qué ofrece?</a></li>
+                    <li><a href="{{ url_for('nosotros') }}">¿A quién va dirigido?</a></li>
+                    <li><a href="{{ url_for('nosotros') }}">Misión y Visión</a></li>
+                    <li><a href="{{ url_for('nosotros') }}">Nuestros socios</a></li>
+                    <li><a href="{{ url_for('nosotros') }}">Alianzas Estratégicas</a></li>
+                </ul>
+            </div>
+            <div class="footer-cta-box">
+                <p>¿Quieres formar parte de la<br>Asociación de Campesinas<br>Agropecuarias Lunahuana?</p>
+                <a href="{{ url_for('trabaja') }}" class="footer-cta">Contáctanos</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ADCAL · Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sidebar
+        function toggleMenu() {
+            document.getElementById('menuSidebar').classList.toggle('active');
+            document.getElementById('menuOverlay').classList.toggle('active');
+        }
+        document.getElementById('menuOverlay').addEventListener('click', toggleMenu);
+
+        // Carrusel socios
+        let socioIndex = 0;
+        const totalSocios = 3;
+
+        function moveSocio(dir) {
+            socioIndex = (socioIndex + dir + totalSocios) % totalSocios;
+            updateSocioCarousel();
+        }
+        function goToSocio(i) {
+            socioIndex = i;
+            updateSocioCarousel();
+        }
+        function updateSocioCarousel() {
+            document.getElementById('socioTrack').style.transform = `translateX(-${socioIndex * 100}%)`;
+            document.querySelectorAll('.socio-dot').forEach((dot, i) => {
+                dot.style.background = i === socioIndex ? '#374151' : '#c9cdd4';
+            });
+        }
+
+        // Auto-play carrusel
+        setInterval(() => moveSocio(1), 4000);
+    </script>
+</body>
+</html>

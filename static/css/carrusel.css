@@ -1,0 +1,63 @@
+/* Carrusel CSS */
+.carrusel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.carrusel-container {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carrusel-item {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+.carrusel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s ease;
+}
+
+.carrusel-nav:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.carrusel-nav.prev {
+  left: 1rem;
+}
+
+.carrusel-nav.next {
+  right: 1rem;
+}
+
+.carrusel-indicators {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.carrusel-indicator {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.carrusel-indicator.active {
+  background: white;
+}

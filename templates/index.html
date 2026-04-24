@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADCAL - Inicio</title>
+
+    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<div class="menu-sidebar" id="menuSidebar">
+    <button class="sidebar-close" onclick="toggleMenu()">
+        <i class="fas fa-times"></i>
+    </button>
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('inicio') }}"><i class="fas fa-home"></i> INICIO</a>
+        <a href="{{ url_for('nosotros') }}"><i class="fas fa-users"></i> NOSOTROS</a>
+        <a href="{{ url_for('productos') }}"><i class="fas fa-box"></i> PRODUCTOS</a>
+        <a href="{{ url_for('trabaja') }}"><i class="fas fa-briefcase"></i> TRABAJA CON NOSOTROS</a>
+    </nav>
+</div>
+
+<header>
+    <div class="header-inner">
+        <button class="menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars" style="font-size:1.1rem;"></i>
+            <span>Menú</span>
+        </button>
+        <div class="logo-box"><span>LOGOTIPO</span></div>
+        <div class="lang-btn">
+            <i class="fas fa-globe"></i>
+            <span>Idiomas</span>
+        </div>
+    </div>
+</header>
+
+<section class="hero-section">
+    <div class="welcome-box">
+        <h1>TEXTO DE BIENVENIDA</h1>
+        <p>Bienvenido a ADCAL, donde la innovación y el compromiso se unen para crear soluciones excepcionales en beneficio de nuestros productores locales.</p>
+        <a href="#nosotros" class="hero-cta">
+            ¿Quieres conocer ADCAL?
+        </a>
+    </div>
+    <div class="scroll-indicator">
+        <span class="scroll-arrow"><i class="fas fa-chevron-down"></i></span>
+        <span>Deslizar</span>
+    </div>
+</section>
+
+<section class="noticias-section" id="noticias">
+    <div class="noticias-inner">
+        <div class="section-header">
+            <span class="section-title-box">Últimas Noticias</span>
+        </div>
+        <div class="noticias-grid">
+            {% for article in articles %}
+            <div class="noticia-card">
+                <div class="noticia-img">
+                    {% if article.image_url %}
+                    <img src="{{ article.image_url }}" alt="{{ article.title }}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+                    {% endif %}
+                </div>
+                <div class="noticia-body">
+                    <div class="noticia-titulo">{{ article.title }}</div>
+                    <div class="noticia-fecha">{{ article.date }}</div>
+                    <div class="noticia-desc">
+                        <strong>Descripción:</strong> {{ article.description }}
+                        <div class="noticia-linea"></div>
+                        <div class="noticia-linea"></div>
+                        <div class="noticia-linea"></div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="nosotros-section" id="nosotros">
+    <div class="nosotros-inner">
+        <div class="nosotros-img"></div>
+        <div class="nosotros-card">
+            <span class="section-label">Quiénes somos</span>
+            <h2>NOSOTROS</h2>
+            <p>Frase inspiradora sobre la asociación y su impacto en la comunidad agropecuaria de la región Lunahuana.</p>
+            <a href="{{ url_for('nosotros') }}" class="outline-btn">Conócenos &nbsp;→</a>
+        </div>
+    </div>
+</section>
+
+<section class="productos-section" id="productos">
+    <div class="productos-inner">
+        <div class="section-header">
+            <span class="section-title-box">Productos</span>
+        </div>
+        <div class="productos-card">
+            <div class="productos-overlay"></div>
+            <div class="productos-content">
+                <div>
+                    <div class="productos-label">Destacado</div>
+                    <div class="productos-frase" id="prod-frase">FRASE DEL PRODUCTO</div>
+                    <div class="productos-bottom">
+                        <a href="{{ url_for('productos') }}" class="ver-productos">Ver productos &nbsp;→</a>
+                    </div>
+                </div>
+                <div class="prod-arrows">
+                    <button class="arr-btn" onclick="cambiarProducto(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="arr-btn" onclick="cambiarProducto(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="clientes-section" id="clientes">
+    <div class="clientes-inner">
+        <div class="clientes-card">
+            <span class="section-label">Nuestra comunidad</span>
+            <h2>NUESTROS CLIENTES</h2>
+            <p>Frase sobre los clientes y comunidades que confían en los productos y servicios de ADCAL.</p>
+            <a href="{{ url_for('trabaja') }}" class="outline-btn">Contáctanos &nbsp;→</a>
+        </div>
+        <div class="clientes-img"></div>
+    </div>
+</section>
+
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <p>ADCAL</p>
+            <p>Asociación para el<br>Desarrollo del Campo y<br>la Agricultura Local</p>
+        </div>
+        <div class="footer-nav">
+            <p>Navegación</p>
+            <ul>
+                <li><a href="#">Últimas Noticias</a></li>
+                <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+                <li><a href="{{ url_for('productos') }}">Productos</a></li>
+                <li><a href="{{ url_for('trabaja') }}">Trabaja con nosotros</a></li>
+            </ul>
+        </div>
+        <div class="footer-cta-box">
+            <p>¿Quieres formar parte de la<br>Asociación de Campesinas<br>Agropecuarias Lunahuana?</p>
+            <a href="{{ url_for('trabaja') }}" class="footer-cta">Contáctanos</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 ADCAL · Todos los derechos reservados</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/inicio.js') }}"></script>
+
+</body>
+</html>
